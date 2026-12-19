@@ -107,6 +107,8 @@ docs/                   架构、算法、测试与部署文档、页面预览�
 | `08-result-dark-mobile.png`      | 深色模式结果页                         |
 | `09-site-integration-home.png`   | 集成到博客仓库后的 `/cow-solver/` 首页 |
 | `10-site-integration-result.png` | 集成后的示例识别结果                   |
+| `11-live-site-result.png`        | 线上实际运行的识别结果（HTTP）         |
+| `12-live-blog-nav.png`           | 线上博客导航中的「找小牛」入口         |
 
 重新生成：`pnpm build && node tools/capture-previews.mjs`（站点集成图由部署验证时截图）。
 
@@ -118,7 +120,7 @@ docs/                   架构、算法、测试与部署文档、页面预览�
 
 ## 状态
 
-- 本地完成、已验证、已分批提交到本地 Git 仓库；**未推送、未发布线上**。
-- 已确认目标站点为 `gs-bupt/gs-bupt.github.io`（Hexo + Actions），并已在其克隆中完成本地集成与验证（`tools/cow-solver/`、构建脚本、检查与导航入口），**站点仓库变更尚未提交/推送**。
+- 已上线：`https://www.hahahaha.space/cow-solver/`（站点仓库 `gs-bupt/gs-bupt.github.io` 提交 `5eec8af`，Actions `50520297554` 全部通过）。当前 HTTPS 证书仍在 GitHub 侧签发，暂以 HTTP 访问；详见部署文档。
+- 本地完成、已验证、已分批提交到本地 Git 仓库。
 - 集成方式、发布步骤与回滚说明见 [docs/deployment.md](docs/deployment.md)。
 - 已知限制与待验证事项见 [docs/testing.md](docs/testing.md)。

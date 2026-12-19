@@ -1,6 +1,6 @@
 # 部署与 GitHub Pages 集成说明
 
-> 本文档为部署准备、已落地集成与回滚手册。**当前状态：本地集成与验证完成；站点仓库的变更尚未提交/推送，未触发任何线上发布。**
+> 本文档为部署准备、已落地集成与回滚手册。**当前状态：已推送并完成线上发布（站点仓库提交 `5eec8af`），Actions 构建、部署与冒烟测试全部通过；线上已实测。**
 
 ## 0. 已确认的站点仓库与集成结果（2026-12-20）
 
@@ -18,7 +18,13 @@
   - 连续两次完整构建后 `/cow-solver/`、博客首页与 `/about/` 均返回 200，标题正常；导航中可见「找小牛」入口；
   - Playwright 实测：`/cow-solver/` 无控制台错误，全部请求均来自本站（无外部域名），示例棋盘子路径下完成识别与求解（10×10、唯一解、107 ms）；
   - 集成后页面预览见本项目 `docs/preview/09-site-integration-home.png`、`10-site-integration-result.png`。
-- 站点仓库变更共 10 项（6 个修改、4 个新增），**尚未 commit/push**。推送 `main` 即触发构建与线上发布，需用户明确确认后执行。
+- 站点仓库提交 `5eec8af add 找小牛 cow-solver tool` 已推送至 `main`；GitHub Actions 运行 `50520297554` 的 build / deploy / smoke 全部通过。
+- 线上实测（2026-12-20，HTTP）：
+  - `http://www.hahahaha.space/cow-solver/` 200，标题「找小牛 · 截图求解」，刷新正常；
+  - 示例棋盘在线上完成识别与求解（10×10、唯一解、104 ms），控制台无错误，10 个请求全部来自本站，无外部域名；
+  - 博客首页 200，标题「Gs-Blog」，导航中的「找小牛」入口可见可用；
+  - 预览见 `docs/preview/11-live-site-result.png`、`12-live-blog-nav.png`。
+- **HTTPS 注意**：Pages API 显示自定义域名的证书状态为 `new`（"This domain was recently added. The certificate request process will begin shortly."）。在 GitHub 完成证书签发前，访问 `https://www.hahahaha.space/` 会因证书仅覆盖 `*.github.io` 而报 `ERR_CERT_COMMON_NAME_INVALID`；这是域名侧配置问题（与本次集成无关），需在仓库 Pages 设置中确认域名并等待证书签发，或由用户重新保存自定义域名以触发签发。
 
 ## 1. 目标形态
 
@@ -78,7 +84,7 @@ pnpm e2e
 - [x] 博客首页、`/about/`、导航入口正常；连续两次构建结果稳定。
 - [ ] 线上冒烟（`check:deployment` 的 `/cow-solver/` 项）需推送并经 Actions 部署后验证。
 
-## 5. 提交与发布步骤（需用户确认后执行）
+## 5. 提交与发布步骤（已执行）
 
 在站点仓库 `/Users/zgs/projects/gs-bupt.github.io`：
 
@@ -93,7 +99,7 @@ pnpm e2e
 
    注意：`tools/cow-solver/.claude/` 已在归档时剔除；工具目录内 `docs/deployment.md` 仍含本地路径说明，无敏感信息。
 
-3. 推送后 GitHub Actions 将依次执行：`npm ci` → `corepack enable pnpm` → 工具 `pnpm install && pnpm test` → `npm run check` → 上传 `public/` → 部署 → 冒烟测试（首页、Skill 文章、公式文章、`/cow-solver/`）。
+3. 实际推送后 GitHub Actions 依次执行：`npm ci` → `corepack enable pnpm` → 工具 `pnpm install && pnpm test` → `npm run check` → 上传 `public/` → 部署 → 冒烟测试（首页、Skill 文章、公式文章、`/cow-solver/`），运行 `50520297554` 全部通过。
 4. 关键改动均在 `main` 上新增目录与配置项；`tools/cow-solver` 的构建步骤只影响本工具目录与 `source/cow-solver/`。
 
 ## 6. 回滚步骤
@@ -109,7 +115,8 @@ pnpm e2e
 - 独立仓库发布：把本项目 `main` 推送为独立仓库并单独启用 Pages，地址为 `https://<username>.github.io/cow-solver/`，与博客互不影响。本次选择内嵌站点仓库，不另建发布流程。
 - `PROJECT_HANDOFF.md` 曾假设目标站点为 Hugo + `docs/` 发布；实际仓库为 Hexo + Actions 上传 `public/`，因此采用第 2 节的集成架构。
 
-## 8. 未执行事项（需用户确认）
+## 8. 发布记录
 
-- 未在站点仓库 commit、未 push、未创建 PR、未触发 GitHub Actions 或 Pages 发布。
-- 未修改任何线上内容；`tools/cow-solver` 之外的文章与主题文件未改动（仅导航新增一项）。
+- 2026-12-20：站点仓库提交 `5eec8af` 推送 `main`，Actions `50520297554` 构建/部署/冒烟全部通过，`/cow-solver/` 已上线。
+- 仅新增工具与相关配置：未修改任何文章内容；主题文件未改动，唯一可见变化是导航栏新增「找小牛」。
+- 回滚基线：上一提交为 `ce94a62`（"feat: replace heart page with fullscreen 3D particle heart"）。
