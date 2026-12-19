@@ -13,7 +13,8 @@ const formulaSlug = encodeURIComponent('知识蒸馏开山之作论文精读');
 const checks = [
   { name: 'home page', path: '/', contains: /<title[\s>]/iu },
   { name: 'Skill article', path: '/2026/08/27/codex-skills/', contains: /Codex Skill/iu },
-  { name: 'formula article', path: `/2023/09/18/${formulaSlug}/`, contains: /katex/iu }
+  { name: 'formula article', path: `/2023/09/18/${formulaSlug}/`, contains: /katex/iu },
+  { name: 'cow-solver tool', path: '/cow-solver/', contains: /找小牛/u }
 ];
 
 function delay(milliseconds) {

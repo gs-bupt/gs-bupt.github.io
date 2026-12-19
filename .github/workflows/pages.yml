@@ -30,6 +30,15 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Enable pnpm for cow-solver
+        run: corepack enable pnpm
+      - name: Test cow-solver
+        working-directory: tools/cow-solver
+        env:
+          COREPACK_ENABLE_DOWNLOAD_PROMPT: "0"
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm test
       - name: Build site
         run: npm run check
       - name: Configure Pages

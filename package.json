@@ -8,14 +8,16 @@
     "npm": ">=10 <11"
   },
   "scripts": {
-    "build": "hexo generate",
-    "check": "npm run build && npm run check:math && npm run check:site && npm run check:heart",
+    "build:cow-solver": "node scripts/build-cow-solver.mjs",
+    "build": "npm run build:cow-solver && hexo generate",
+    "check": "npm run build && npm run check:math && npm run check:site && npm run check:heart && npm run check:cow-solver",
     "check:math": "node test/check-math-rendering.js",
     "check:site": "node test/check-site.js",
     "check:heart": "node test/check-heart-animation.js",
+    "check:cow-solver": "node test/check-cow-solver.js",
     "check:deployment": "node test/check-deployment.js",
     "clean": "hexo clean",
-    "server": "hexo server"
+    "server": "npm run build:cow-solver && hexo server"
   },
   "hexo": {
     "version": "6.3.0"

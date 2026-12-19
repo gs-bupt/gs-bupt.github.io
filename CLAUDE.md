@@ -13,10 +13,12 @@ Chinese-language (`zh-CN`) blog built with Hexo 6.3 on Node 22 (pinned in `.nvmr
 - `npm ci` — install (exact lockfile; always use this, not `npm install`).
 - `npm run server` — local preview server; visually check content/style changes here.
 - `npm run build` — `hexo generate` into `public/`.
-- `npm run check` — **the main validation command** (also what CI runs): builds, then runs the three checks below. Run this before considering any change done.
+- `npm run build:cow-solver` — builds the self-contained 找小牛 tool in `tools/cow-solver/` and syncs its `dist/` to `source/cow-solver/` (generated, gitignored; never hand-edit).
+- `npm run check` — **the main validation command** (also what CI runs): builds tool + site, then runs the checks below. Run this before considering any change done.
 - `npm run check:math` — verifies KaTeX output in the generated HTML of a fixed reference article.
 - `npm run check:site` — validates every post's filename, front matter, and local image references.
 - `npm run check:heart` — enforces the heart-animation performance budget (see below).
+- `npm run check:cow-solver` — verifies the built `public/cow-solver/` page, its `/cow-solver/assets/` bundles, and the Worker reference.
 - `npm run check:deployment` — smoke-tests the live site; requires `SITE_URL` env var (CI sets it post-deploy; skip locally).
 - `npm run clean` — clear Hexo cache/`public/`; run before rebuilding when output looks stale.
 
@@ -35,6 +37,8 @@ There is no unit-test framework and no coverage requirement — the `test/*.js` 
 **`source/heart-animation/`** is a standalone static page listed under `skip_render` in `_config.yml`, so Hexo copies it through unprocessed; it is embedded in a post via `<iframe src="/heart-animation/">`. It is a realtime Canvas 3D particle heart: `script.js` builds and projects the rotating point cloud plus starfield, `style.css` only styles the HUD overlay. Modifications must satisfy `test/check-heart-animation.js`, which encodes the design contract: canvas + `requestAnimationFrame` rendering, `prefers-reduced-motion` respected, devicePixelRatio and transient burst counts capped, pointer tilt and click bursts wired.
 
 **Site-wide custom CSS** lives at `source/css/markdown.css`, wired in via `custom_css` in `_config.fluid.yml`.
+
+**`tools/cow-solver/`** is a standalone Vue 3 + TypeScript + Vite SPA (pnpm, Node 22) that recognizes and solves 找小牛 puzzle screenshots entirely in the browser. `scripts/build-cow-solver.mjs` runs `pnpm install --frozen-lockfile` and `pnpm build`, then replaces `source/cow-solver/`; Hexo's `skip_render` (`cow-solver/**/*`) copies it untouched to `public/cow-solver/`, so it is served under `/cow-solver/` (Vite `base` matches). CI additionally runs the tool's own `pnpm test` before `npm run check`; the tool's tests skip the real-screenshot fixtures it cannot ship.
 
 ## CI/CD (`.github/workflows/pages.yml`)
 

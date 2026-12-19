@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.local
+.DS_Store
+.env
+.env.*
+!.env.example
+.vscode/*
+!.vscode/extensions.json
+*.tsbuildinfo
+
+# 生成的真实截图变体（含用户截图内容），仅本地测试，不入库
+tests/fixtures/generated/
+
+# 用户放入的真实游戏截图与本机技能锁文件：不入库（后者曾被误写为图片）
+/示例图像.png
+/示例图像*.png
+/skills-lock.json

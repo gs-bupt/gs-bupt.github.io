@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+pnpm-lock.yaml
+tests/fixtures
+docs/preview
+# 业务基线文档保持原貌，不被格式化工具修改
+PROJECT_HANDOFF.md

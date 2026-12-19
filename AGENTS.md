@@ -6,13 +6,17 @@ This repository contains the Hexo source for a Chinese-language blog. Site-wide 
 
 Hexo templates for new posts, drafts, and pages are in `scaffolds/`. Generated output (`public/`), deployment checkouts, and dependencies are ignored and must not be committed.
 
+The standalone 找小牛 (cow-solver) tool lives in `tools/cow-solver/` (Vue 3 + Vite + pnpm, with its own tests and docs). `scripts/build-cow-solver.mjs` builds it into `source/cow-solver/` (ignored, regenerated on every build), and `skip_render` copies it to `public/cow-solver/`. Never hand-edit `source/cow-solver/`; change `tools/cow-solver/` and rebuild.
+
 ## Build, Test, and Development Commands
 
 - `npm ci` installs the exact dependency tree from `package-lock.json`; use npm with Node.js 22.
 - `npm run server` starts the local preview server; review changed pages in a browser.
 - `npm run build` generates the production site in `public/` and is the main validation command.
-- `npm run check` builds the site, verifies KaTeX output, front matter, post filenames, and local image references.
-- `npm run check:deployment` checks the deployed home page, Skill article, and formula article; CI runs it after a production deployment.
+- `npm run build:cow-solver` builds the cow-solver tool and syncs it into `source/cow-solver/`.
+- `npm run check` builds the tool and site, verifies KaTeX output, front matter, post filenames, local image references, the heart-animation contract, and the cow-solver static bundle.
+- `npm run check:cow-solver` verifies `public/cow-solver/` assets and Worker bundle after a build.
+- `npm run check:deployment` checks the deployed home page, Skill article, formula article, and `/cow-solver/`; CI runs it after a production deployment.
 - `npm run clean` removes Hexo's cache and generated output; run it before rebuilding when output looks stale.
 
 Pushes to `main` deploy automatically through GitHub Pages after the CI build succeeds, followed by a live smoke test. Pull requests run the same build without publishing and retain a seven-day downloadable site-preview artifact; use the workflow's manual dispatch to republish the current commit.

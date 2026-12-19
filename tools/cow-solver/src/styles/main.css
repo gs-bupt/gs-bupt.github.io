@@ -1,0 +1,281 @@
+/* ------------------------------------------------------------------
+ * 设计系统 tokens
+ * 温暖、轻量的手账感：奶油纸底 + 焦糖主色 + 墨绿辅助色。
+ * 移动端优先，所有触控目标不小于 44×44。
+ * ------------------------------------------------------------------ */
+:root {
+  --paper: #faf6ef;
+  --paper-deep: #f2ebdf;
+  --card: #fffdf9;
+  --ink: #262119;
+  --ink-2: #6e6558;
+  --ink-3: #9a9083;
+  --line: #e7dece;
+  --line-strong: #d8cbb4;
+  --accent: #c4653c;
+  --accent-deep: #a94f2b;
+  --accent-soft: #f6e3d6;
+  --accent-ink: #fff8f2;
+  --green: #3d6b56;
+  --green-soft: #e2ece5;
+  --danger: #b3402f;
+  --danger-soft: #f9e4e0;
+  --shadow-sm: 0 1px 2px rgb(58 44 28 / 6%), 0 4px 12px rgb(58 44 28 / 5%);
+  --shadow-md: 0 2px 6px rgb(58 44 28 / 7%), 0 14px 34px rgb(58 44 28 / 10%);
+  --shadow-lg: 0 18px 50px rgb(58 44 28 / 16%);
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-pill: 999px;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC',
+    'Microsoft YaHei', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #17140f;
+    --paper-deep: #1f1b15;
+    --card: #221e17;
+    --ink: #f3ecdf;
+    --ink-2: #b6ac9c;
+    --ink-3: #857b6c;
+    --line: #342e25;
+    --line-strong: #443c30;
+    --accent: #e08a5f;
+    --accent-deep: #f0a077;
+    --accent-soft: #33261e;
+    --accent-ink: #241407;
+    --green: #8fc2a7;
+    --green-soft: #1e2a23;
+    --danger: #f08b7d;
+    --danger-soft: #2f1b18;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 22%);
+    --shadow-md: 0 2px 6px rgb(0 0 0 / 32%), 0 14px 34px rgb(0 0 0 / 28%);
+    --shadow-lg: 0 18px 50px rgb(0 0 0 / 42%);
+    color-scheme: dark;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(120% 62% at 50% -8%, rgb(196 101 60 / 10%), transparent 62%),
+    radial-gradient(90% 50% at 110% 102%, rgb(61 107 86 / 9%), transparent 65%);
+  background-attachment: fixed;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+#app {
+  min-height: 100dvh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 65%, transparent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* 通用按钮 */
+.btn {
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition:
+    transform 140ms var(--ease-out),
+    background-color 140ms var(--ease-out),
+    box-shadow 140ms var(--ease-out);
+  user-select: none;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.995);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #d8764b, var(--accent));
+  color: var(--accent-ink);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 28%) inset,
+    0 8px 22px rgb(169 79 43 / 26%);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #df8157, var(--accent-deep));
+}
+
+.btn-ghost {
+  background: var(--card);
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  border-color: var(--line-strong);
+  background: color-mix(in srgb, var(--card) 82%, var(--paper-deep));
+}
+
+.btn-quiet {
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 500;
+}
+
+.btn-quiet:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  color: var(--ink);
+}
+
+.btn-icon {
+  padding: 0;
+  width: 52px;
+  flex: none;
+}
+
+/* 卡片 */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip-warn {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+}
+
+.chip-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.muted {
+  color: var(--ink-2);
+}
+
+.tiny {
+  font-size: 13px;
+}
+
+.fade-up {
+  animation: fadeUp 420ms var(--ease-out) both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
