@@ -136,7 +136,6 @@ onUnmounted(reset);
       <ResultPanel
         v-else-if="showResult && image && recognition && solve"
         :image="image"
-        :object-url="objectUrl"
         :recognition="recognition"
         :solve="solve"
         :show-markers="showMarkers"

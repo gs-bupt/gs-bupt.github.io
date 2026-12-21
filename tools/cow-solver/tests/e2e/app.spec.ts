@@ -34,9 +34,34 @@ test.describe('找小牛 · 页面流程', () => {
     await page.getByRole('button', { name: '答案', exact: true }).click();
     await expect(page.locator('.segmented button.active')).toHaveText('答案');
 
-    // 放大层可开可关
+    // 放大层可开可关，且展示的是带答案标记的画布内容（回归：曾误用原图 objectUrl）
     await page.locator('.frame').click();
-    await expect(page.locator('.zoom-body img')).toBeVisible();
+    const zoomImage = page.locator('.zoom-body img');
+    await expect(zoomImage).toBeVisible();
+    const zoomSrc = await zoomImage.getAttribute('src');
+    expect(zoomSrc?.startsWith('data:image/png')).toBe(true);
+    // 逐像素比对：放大图必须与画布（含答案标记）完全一致，不能是原始截图。
+    const pixelDiff = await page.evaluate(async () => {
+      const canvas = document.querySelector<HTMLCanvasElement>('.frame canvas');
+      const img = document.querySelector<HTMLImageElement>('.zoom-body img');
+      if (!canvas || !img) return -1;
+      await img.decode();
+      const temp = document.createElement('canvas');
+      temp.width = canvas.width;
+      temp.height = canvas.height;
+      const ctx = temp.getContext('2d');
+      if (!ctx) return -1;
+      ctx.drawImage(img, 0, 0);
+      const a = canvas.getContext('2d')?.getImageData(0, 0, canvas.width, canvas.height).data;
+      const b = ctx.getImageData(0, 0, temp.width, temp.height).data;
+      if (!a || !b || a.length !== b.length) return -1;
+      let diff = 0;
+      for (let i = 0; i < a.length; i += 4) {
+        if (a[i] !== b[i] || a[i + 1] !== b[i + 1] || a[i + 2] !== b[i + 2]) diff += 1;
+      }
+      return diff;
+    });
+    expect(pixelDiff).toBe(0);
     await page.getByRole('button', { name: '关闭放大预览' }).click();
     await expect(page.locator('.zoom-body')).toBeHidden();
 

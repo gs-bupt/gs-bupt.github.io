@@ -11,7 +11,6 @@ import {
 
 const props = defineProps<{
   image: DecodedImage;
-  objectUrl: string;
   recognition: RecognitionResult;
   solve: SolveResult;
   showMarkers: boolean;
@@ -32,6 +31,8 @@ const emit = defineEmits<{
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 const zoomOpen = ref(false);
 const zoomScale = ref(1);
+// 放大层必须展示画好标记的画布，而不是原始截图。
+const zoomSrc = ref('');
 const saveOpen = ref(false);
 const saving = ref(false);
 const exportUrl = ref('');
@@ -97,6 +98,10 @@ async function save(): Promise<void> {
 }
 
 function openZoom(): void {
+  const canvas = canvasRef.value;
+  if (!canvas || canvas.width === 0) return;
+  // 画布始终按原图分辨率绘制，toDataURL 可保留完整清晰度。
+  zoomSrc.value = canvas.toDataURL('image/png');
   zoomScale.value = 1;
   zoomOpen.value = true;
 }
@@ -108,6 +113,17 @@ function closeSave(): void {
 onUnmounted(() => {
   if (exportUrl.value) URL.revokeObjectURL(exportUrl.value);
 });
+
+// 放大层打开期间若切换原图/答案，同步刷新放大内容。
+watch(
+  () => [props.showMarkers, props.canShowAnswer] as const,
+  () => {
+    if (!zoomOpen.value) return;
+    const canvas = canvasRef.value;
+    if (canvas && canvas.width > 0) zoomSrc.value = canvas.toDataURL('image/png');
+  },
+  { flush: 'post' },
+);
 </script>
 
 <template>
@@ -229,8 +245,8 @@ onUnmounted(() => {
       </div>
       <div class="zoom-body" @click.stop>
         <img
-          :src="objectUrl"
-          alt="原图放大预览"
+          :src="zoomSrc"
+          :alt="showMarkers ? '答案放大预览' : '原图放大预览'"
           :style="{ width: `${zoomScale * 100}%`, maxWidth: 'none' }"
         />
       </div>
