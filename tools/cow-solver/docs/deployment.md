@@ -118,5 +118,6 @@ pnpm e2e
 ## 8. 发布记录
 
 - 2026-12-20：站点仓库提交 `5eec8af` 推送 `main`，Actions `50520297554` 构建/部署/冒烟全部通过，`/cow-solver/` 已上线。
+- 2026-12-21：修复放大层丢失答案标记（提交 `7d25984`），Actions `50706225217` 全部通过；线上移动端实测放大层与画布逐像素一致（差异 0），截图见 `docs/preview/14-live-zoom-answer.png`。
 - 仅新增工具与相关配置：未修改任何文章内容；主题文件未改动，唯一可见变化是导航栏新增「找小牛」。
 - 回滚基线：上一提交为 `ce94a62`（"feat: replace heart page with fullscreen 3D particle heart"）。
