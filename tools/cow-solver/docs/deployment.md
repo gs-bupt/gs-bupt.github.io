@@ -7,7 +7,7 @@
 - 用户 GitHub Pages 仓库确认为 `gs-bupt/gs-bupt.github.io`：Hexo 6.3 + Fluid 主题，自定义域名 `https://www.hahahaha.space`，Pages 源为 GitHub Actions 上传 Hexo 生成的 `public/`。
 - 已按工程内嵌方式在站点仓库完成集成（本地克隆处 `/Users/zgs/projects/gs-bupt.github.io`）：
   - 源码位于 `tools/cow-solver/`（源自本项目 Git 归档，不含真实截图与生成物）；
-  - `tools/build-cow-solver.mjs` 在 Hexo 构建前安装工具依赖、构建，并把 `dist/` 同步到 `source/cow-solver/`（生成目录，已加入站点 `.gitignore`）；
+  - `scripts/build-cow-solver.mjs` 在 Hexo 构建前安装工具依赖、构建，并把 `dist/` 同步到 `source/cow-solver/`（生成目录，已加入站点 `.gitignore`）；
   - `_config.yml` 的 `skip_render` 增加 `cow-solver/**/*`，由 Hexo 原样复制到 `public/cow-solver/`；
   - `package.json`：`build` 先执行 `build:cow-solver` 再 `hexo generate`；`check` 追加 `check:cow-solver` 静态产物检查；`server` 同样先构建工具；
   - CI（`.github/workflows/pages.yml`）在 `npm run check` 前执行 `corepack enable pnpm` 与 `pnpm install --frozen-lockfile && pnpm test`；
@@ -39,7 +39,7 @@ tools/cow-solver/             源码、锁文件、测试、工具文档（入�
         │  pnpm install && pnpm build（CI 先跑 pnpm test）
         ▼
 tools/cow-solver/dist/        构建产物（忽略）
-        │  tools/build-cow-solver.mjs 复制
+        │  scripts/build-cow-solver.mjs 复制
         ▼
 source/cow-solver/            生成目录（忽略，可随时重建）
         │  Hexo skip_render 原样复制
@@ -88,7 +88,7 @@ pnpm e2e
 
 在站点仓库 `/Users/zgs/projects/gs-bupt.github.io`：
 
-1. 检查 `git status`，确认仅包含：`.github/workflows/pages.yml`、`.gitignore`、`_config.fluid.yml`、`_config.yml`、`package.json`、`test/check-deployment.js`、`tools/build-cow-solver.mjs`、`test/check-cow-solver.js`、`tools/cow-solver/**`（不含 `node_modules/`、`dist/`、`source/cow-solver/`、真实截图）。
+1. 检查 `git status`，确认仅包含：`.github/workflows/pages.yml`、`.gitignore`、`_config.fluid.yml`、`_config.yml`、`package.json`、`test/check-deployment.js`、`scripts/build-cow-solver.mjs`、`test/check-cow-solver.js`、`tools/cow-solver/**`（不含 `node_modules/`、`dist/`、`source/cow-solver/`、真实截图）。
 2. 提交（仓库规范为简短命令式信息，`AGENTS.md` 约定）：
 
    ```bash
@@ -119,5 +119,8 @@ pnpm e2e
 
 - 2026-12-20：站点仓库提交 `5eec8af` 推送 `main`，Actions `50520297554` 构建/部署/冒烟全部通过，`/cow-solver/` 已上线。
 - 2026-12-21：修复放大层丢失答案标记（提交 `7d25984`），Actions `50706225217` 全部通过；线上移动端实测放大层与画布逐像素一致（差异 0），截图见 `docs/preview/14-live-zoom-answer.png`。
+- 2026-12-21：修复构建脚本被 Hexo 当插件加载（`scripts/` 目录自动加载）；脚本移至 `tools/build-cow-solver.mjs`（提交 `0f9f586`），构建不再出现 `Script load failed`。
+- 2026-12-21：合并三个 Dependabot PR——`#10` 六项 minor/patch（`f028bfe`）、`#1` generator-index 4.0.0（`575856b`）、`#6` Hexo 6→8（`cdf44db`），三次 Actions 运行均构建/部署/冒烟通过。合并前后均在本地以当前 main 合并并跑 `npm run check` 验证。
+- 合并后线上回归：首页、`/page/2/`、`/archives/`、`/categories/`、`/about/`、公式文章（32 个 KaTeX 节点）、Skill 文章、`/cow-solver/` 全部 200；工具示例识别为唯一解，放大层逐像素一致（差异 0）。
 - 仅新增工具与相关配置：未修改任何文章内容；主题文件未改动，唯一可见变化是导航栏新增「找小牛」。
 - 回滚基线：上一提交为 `ce94a62`（"feat: replace heart page with fullscreen 3D particle heart"）。

@@ -109,6 +109,9 @@ docs/                   架构、算法、测试与部署文档、页面预览�
 | `10-site-integration-result.png` | 集成后的示例识别结果                   |
 | `11-live-site-result.png`        | 线上实际运行的识别结果（HTTP）         |
 | `12-live-blog-nav.png`           | 线上博客导航中的「找小牛」入口         |
+| `13-zoom-answer-mobile.png`      | 修复后放大层的答案标记（移动端）       |
+| `14-live-zoom-answer.png`        | 线上放大层答案标记（修复后）           |
+| `15-post-merge-live-tool.png`    | 依赖合并后线上工具页与放大答案         |
 
 重新生成：`pnpm build && node tools/capture-previews.mjs`（站点集成图由部署验证时截图）。
 
