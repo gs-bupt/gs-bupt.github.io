@@ -6,7 +6,7 @@ This repository contains the Hexo source for a Chinese-language blog. Site-wide 
 
 Hexo templates for new posts, drafts, and pages are in `scaffolds/`. Generated output (`public/`), deployment checkouts, and dependencies are ignored and must not be committed.
 
-The standalone 找小牛 (cow-solver) tool lives in `tools/cow-solver/` (Vue 3 + Vite + pnpm, with its own tests and docs). `scripts/build-cow-solver.mjs` builds it into `source/cow-solver/` (ignored, regenerated on every build), and `skip_render` copies it to `public/cow-solver/`. Never hand-edit `source/cow-solver/`; change `tools/cow-solver/` and rebuild.
+The standalone 找小牛 (cow-solver) tool lives in `tools/cow-solver/` (Vue 3 + Vite + pnpm, with its own tests and docs). `tools/build-cow-solver.mjs` builds it into `source/cow-solver/` (ignored, regenerated on every build), and `skip_render` copies it to `public/cow-solver/`. Never hand-edit `source/cow-solver/`; change `tools/cow-solver/` and rebuild.
 
 ## Build, Test, and Development Commands
 

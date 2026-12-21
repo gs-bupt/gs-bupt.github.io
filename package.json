@@ -8,7 +8,7 @@
     "npm": ">=10 <11"
   },
   "scripts": {
-    "build:cow-solver": "node scripts/build-cow-solver.mjs",
+    "build:cow-solver": "node tools/build-cow-solver.mjs",
     "build": "npm run build:cow-solver && hexo generate",
     "check": "npm run build && npm run check:math && npm run check:site && npm run check:heart && npm run check:cow-solver",
     "check:math": "node test/check-math-rendering.js",

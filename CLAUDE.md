@@ -38,7 +38,7 @@ There is no unit-test framework and no coverage requirement — the `test/*.js` 
 
 **Site-wide custom CSS** lives at `source/css/markdown.css`, wired in via `custom_css` in `_config.fluid.yml`.
 
-**`tools/cow-solver/`** is a standalone Vue 3 + TypeScript + Vite SPA (pnpm, Node 22) that recognizes and solves 找小牛 puzzle screenshots entirely in the browser. `scripts/build-cow-solver.mjs` runs `pnpm install --frozen-lockfile` and `pnpm build`, then replaces `source/cow-solver/`; Hexo's `skip_render` (`cow-solver/**/*`) copies it untouched to `public/cow-solver/`, so it is served under `/cow-solver/` (Vite `base` matches). CI additionally runs the tool's own `pnpm test` before `npm run check`; the tool's tests skip the real-screenshot fixtures it cannot ship.
+**`tools/cow-solver/`** is a standalone Vue 3 + TypeScript + Vite SPA (pnpm, Node 22) that recognizes and solves 找小牛 puzzle screenshots entirely in the browser. `tools/build-cow-solver.mjs` runs `pnpm install --frozen-lockfile` and `pnpm build`, then replaces `source/cow-solver/`; Hexo's `skip_render` (`cow-solver/**/*`) copies it untouched to `public/cow-solver/`, so it is served under `/cow-solver/` (Vite `base` matches). CI additionally runs the tool's own `pnpm test` before `npm run check`; the tool's tests skip the real-screenshot fixtures it cannot ship.
 
 ## CI/CD (`.github/workflows/pages.yml`)
 

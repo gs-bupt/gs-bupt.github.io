@@ -7,7 +7,7 @@
 - 用户 GitHub Pages 仓库确认为 `gs-bupt/gs-bupt.github.io`：Hexo 6.3 + Fluid 主题，自定义域名 `https://www.hahahaha.space`，Pages 源为 GitHub Actions 上传 Hexo 生成的 `public/`。
 - 已按工程内嵌方式在站点仓库完成集成（本地克隆处 `/Users/zgs/projects/gs-bupt.github.io`）：
   - 源码位于 `tools/cow-solver/`（源自本项目 Git 归档，不含真实截图与生成物）；
-  - `scripts/build-cow-solver.mjs` 在 Hexo 构建前安装工具依赖、构建，并把 `dist/` 同步到 `source/cow-solver/`（生成目录，已加入站点 `.gitignore`）；
+  - `tools/build-cow-solver.mjs` 在 Hexo 构建前安装工具依赖、构建，并把 `dist/` 同步到 `source/cow-solver/`（生成目录，已加入站点 `.gitignore`）；
   - `_config.yml` 的 `skip_render` 增加 `cow-solver/**/*`，由 Hexo 原样复制到 `public/cow-solver/`；
   - `package.json`：`build` 先执行 `build:cow-solver` 再 `hexo generate`；`check` 追加 `check:cow-solver` 静态产物检查；`server` 同样先构建工具；
   - CI（`.github/workflows/pages.yml`）在 `npm run check` 前执行 `corepack enable pnpm` 与 `pnpm install --frozen-lockfile && pnpm test`；
@@ -39,7 +39,7 @@ tools/cow-solver/             源码、锁文件、测试、工具文档（入�
         │  pnpm install && pnpm build（CI 先跑 pnpm test）
         ▼
 tools/cow-solver/dist/        构建产物（忽略）
-        │  scripts/build-cow-solver.mjs 复制
+        │  tools/build-cow-solver.mjs 复制
         ▼
 source/cow-solver/            生成目录（忽略，可随时重建）
         │  Hexo skip_render 原样复制
@@ -88,7 +88,7 @@ pnpm e2e
 
 在站点仓库 `/Users/zgs/projects/gs-bupt.github.io`：
 
-1. 检查 `git status`，确认仅包含：`.github/workflows/pages.yml`、`.gitignore`、`_config.fluid.yml`、`_config.yml`、`package.json`、`test/check-deployment.js`、`scripts/build-cow-solver.mjs`、`test/check-cow-solver.js`、`tools/cow-solver/**`（不含 `node_modules/`、`dist/`、`source/cow-solver/`、真实截图）。
+1. 检查 `git status`，确认仅包含：`.github/workflows/pages.yml`、`.gitignore`、`_config.fluid.yml`、`_config.yml`、`package.json`、`test/check-deployment.js`、`tools/build-cow-solver.mjs`、`test/check-cow-solver.js`、`tools/cow-solver/**`（不含 `node_modules/`、`dist/`、`source/cow-solver/`、真实截图）。
 2. 提交（仓库规范为简短命令式信息，`AGENTS.md` 约定）：
 
    ```bash
