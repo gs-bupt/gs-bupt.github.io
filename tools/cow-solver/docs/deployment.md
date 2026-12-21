@@ -122,5 +122,6 @@ pnpm e2e
 - 2026-12-21：修复构建脚本被 Hexo 当插件加载（`scripts/` 目录自动加载）；脚本移至 `tools/build-cow-solver.mjs`（提交 `0f9f586`），构建不再出现 `Script load failed`。
 - 2026-12-21：合并三个 Dependabot PR——`#10` 六项 minor/patch（`f028bfe`）、`#1` generator-index 4.0.0（`575856b`）、`#6` Hexo 6→8（`cdf44db`），三次 Actions 运行均构建/部署/冒烟通过。合并前后均在本地以当前 main 合并并跑 `npm run check` 验证。
 - 合并后线上回归：首页、`/page/2/`、`/archives/`、`/categories/`、`/about/`、公式文章（32 个 KaTeX 节点）、Skill 文章、`/cow-solver/` 全部 200；工具示例识别为唯一解，放大层逐像素一致（差异 0）。
+- 2026-12-21：修复两处历史遗留（提交 `bb24eb7`）——补上 `source/img/favicon.png`（由站点头像生成 192×192，页脚微信二维码与友链头像不再 404），并移除首页一言 API 配置中的 `User-Agent`/`Host`/`Connection` 请求头（浏览器禁止脚本设置，原本每次请求都会报 `Refused to set unsafe header`）。线上复测首页、`/about/`、`/links/`、`/cow-solver/` 均 200，控制台无错误、无 4xx 资源；截图见 `docs/preview/16-about-fixed.png`。
 - 仅新增工具与相关配置：未修改任何文章内容；主题文件未改动，唯一可见变化是导航栏新增「找小牛」。
 - 回滚基线：上一提交为 `ce94a62`（"feat: replace heart page with fullscreen 3D particle heart"）。
